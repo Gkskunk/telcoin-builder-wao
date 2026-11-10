@@ -32,6 +32,8 @@ test('projects persist scoped briefs, assignments, and private membership', asyn
   const created = await request('/projects', { cookie: ownerCookie, body: { title: 'Synthetic eUSD application', idea: 'Explore an invoice matching workflow using synthetic data', audience: 'Developers', outcome: 'A testable local reconciliation prototype', useCase: 'eusd' } });
   assert.equal(created.status, 201); project = created.data.id;
   assert.equal(created.data.brief.mode, 'mock-planner');
+  assert.ok(created.data.brief.trackRequirements.some(value => value.includes('synthetic invoice')));
+  assert.ok(created.data.brief.trackRequirements.some(value => value.includes('disabled')));
   assert.equal((await request('/projects/' + project, { cookie: outsiderCookie })).status, 403);
   const data = (await request('/projects/' + project, { cookie: ownerCookie })).data;
   assert.equal(data.agents.length, 5); assert.equal(data.tasks.length, 4); assert.equal(data.checklist.length, 4);
