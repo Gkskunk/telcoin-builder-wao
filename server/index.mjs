@@ -1,4 +1,5 @@
 import express from 'express';
+import { mountCliDiscovery } from '../../packages/wao-cli/discovery.mjs';
 import Database from 'better-sqlite3';
 import path from 'node:path';
 import fs from 'node:fs';
@@ -15,6 +16,7 @@ export function createApp({ dbPath = path.join(root, '.data/workspace.db'), keyF
   const resources = JSON.parse(fs.readFileSync(path.join(root, 'server/resources.json'), 'utf8'));
   mountWorkflow(app, { db, assetsDir: path.resolve(root, '../packages/wao-core/public'), keyFile, product: 'Telcoin Builder WAO', namespace: 'telcoin', resources });
   app.get('/api/health', (_req, res) => res.json({ ok: true, product: 'Telcoin Builder WAO', environment: 'local', financialActions: false }));
+  mountCliDiscovery(app, 'telcoin-builder-wao');
   app.use(express.static(path.join(root, 'public')));
   app.use((error, _req, res, _next) => { console.error(error.message); res.status(error.status || 500).json({ error: error.status === 413 ? 'Request body is too large' : 'Request could not be processed' }); });
   return { app, db };
