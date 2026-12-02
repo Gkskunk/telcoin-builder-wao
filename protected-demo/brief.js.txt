@@ -1,0 +1,28 @@
+const form = document.getElementById("brief");
+const result = document.getElementById("result");
+const output = document.getElementById("output");
+const field = (id) => document.getElementById(id).value.trim();
+
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  if (!form.reportValidity()) return;
+  output.textContent = [
+    "Proposed builder brief",
+    "",
+    "Idea: " + field("idea"),
+    "Audience: " + field("audience"),
+    "Prototype outcome: " + field("outcome"),
+    "",
+    "1. Locate official sources and record the date you checked each one.",
+    "2. Verify network access, dependencies and technical constraints.",
+    "3. Define acceptance criteria for the proposed outcome and record the approved data scope.",
+    "4. Name a contributor and an independent reviewer.",
+    "5. Ask the owner to review the version before starting implementation.",
+  ].join("\n");
+  result.hidden = false;
+});
+
+form.addEventListener("reset", () => {
+  output.textContent = "";
+  result.hidden = true;
+});
