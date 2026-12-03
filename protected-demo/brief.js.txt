@@ -1,28 +1,23 @@
+import {createBrief, fieldLimits} from "./brief-format.mjs";
+
 const form = document.getElementById("brief");
 const result = document.getElementById("result");
 const output = document.getElementById("output");
-const field = (id) => document.getElementById(id).value.trim();
+const fields = Object.keys(fieldLimits).map(name => document.getElementById(name));
+for (const field of fields) {
+  field.addEventListener("input", () => field.setCustomValidity(""));
+}
 
 form.addEventListener("submit", event => {
   event.preventDefault();
+  for (const field of fields) field.setCustomValidity(field.value.trim() ? "" : "Enter a value.");
   if (!form.reportValidity()) return;
-  output.textContent = [
-    "Proposed builder brief",
-    "",
-    "Idea: " + field("idea"),
-    "Audience: " + field("audience"),
-    "Prototype outcome: " + field("outcome"),
-    "",
-    "1. Locate official sources and record the date you checked each one.",
-    "2. Verify network access, dependencies and technical constraints.",
-    "3. Define acceptance criteria for the proposed outcome and record the approved data scope.",
-    "4. Name a contributor and an independent reviewer.",
-    "5. Ask the owner to review the version before starting implementation.",
-  ].join("\n");
+  output.textContent = createBrief(Object.fromEntries(fields.map(field => [field.id, field.value])));
   result.hidden = false;
 });
 
 form.addEventListener("reset", () => {
+  for (const field of fields) field.setCustomValidity("");
   output.textContent = "";
   result.hidden = true;
 });
