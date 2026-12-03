@@ -1,5 +1,5 @@
-pyenv: cannot rehash: /Users/gregkerr/.pyenv/shims isn't writable
 node_modules/
+/packages/
 .data/
 *.db
 *.db-shm

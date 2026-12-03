@@ -1,4 +1,3 @@
-pyenv: cannot rehash: /Users/gregkerr/.pyenv/shims isn't writable
 const briefForm = document.getElementById('brief');
 const result = document.getElementById('result');
 if (briefForm && result) {
